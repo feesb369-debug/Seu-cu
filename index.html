@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Envio de Documentos - Vision House</title>
+  <meta name="description" content="Envie fotos dos documentos para análise de crédito - Vision House Imóveis" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg,#f0f4f8,#ffffff); color:#222;
+    }
+    header { background:#0059b2; color:#fff; text-align:center; padding:28px 16px; border-bottom:4px solid #0091ff; }
+    header img { max-height:80px; display:block; margin:0 auto 8px; }
+    header h1 { font-size:20px; margin:8px 0 0; font-weight:700; }
+
+    main { width:min(650px,94%); background:#fff; margin:32px auto; padding:28px;
+      border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.08); }
+
+    .lead { margin-top:0; color:#333 }
+    label { display:block; margin:14px 0 6px; font-weight:600; color:#003366; }
+    input[type="text"], input[type="file"] {
+      width:100%; padding:12px; border:1px solid #cfd8e3; border-radius:8px; background:#f9fbfd; font-size:15px;
+    }
+    small.hint { display:block; color:#6b7280; margin:6px 0 14px }
+    button {
+      width:100%; margin-top:16px; padding:14px 18px; font-weight:700; font-size:16px;
+      color:#fff; background:#0091ff; border:0; border-radius:10px; cursor:pointer; transition:filter .2s ease;
+    }
+    button:hover { filter:brightness(.95); }
+    .note { font-size:13px; color:#5b6470; margin:18px 0 0; }
+
+    /* estados */
+    .hidden { display:none !important; }
+
+    /* obrigado */
+    .card { text-align:center; }
+    .card h2 { color:#0b69c7; margin:0 0 10px; }
+    .card p { margin:8px 0; }
+    .btn {
+      display:inline-block; margin-top:16px; background:#0b69c7; color:#fff;
+      padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:700;
+    }
+    .btn:hover { filter:brightness(.95) }
+
+    footer { text-align:center; color:#6b7280; font-size:12.5px; margin:16px 0 40px }
+
+    @media (max-width:480px){
+      header h1{font-size:18px}
+      input,button{font-size:15px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.postimg.cc/htbys2Ky/Chat-GPT-Image-4-de-nov-de-2025-18-09-57.png" alt="Vision House Imóveis">
+    <h1>Envio de Documentos — Funcionário CLT / Autônomo</h1>
+  </header>
+
+  <main>
+    <!-- SEÇÃO FORMULÁRIO -->
+    <section id="form-section">
+      <p class="lead">Preencha seus dados e envie as <b>fotos</b> dos documentos. No celular, você pode <b>tirar foto na hora</b> ou escolher da galeria.</p>
+
+      <form id="docForm" action="https://formsubmit.co/imobiliariafb@hotmail.com" method="POST" enctype="multipart/form-data">
+        <!-- ocultos úteis -->
+        <input type="hidden" name="_subject" value="Nova documentação enviada - Vision House">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <!-- _next é definido dinamicamente para esta mesma página com #obrigado -->
+        <input type="hidden" id="nextField" name="_next" value="">
+
+        <label for="nome">Nome Completo</label>
+        <input id="nome" name="nome" type="text" required placeholder="Ex.: João da Silva">
+
+        <label for="cpf">CPF</label>
+        <input id="cpf" name="cpf" type="text" required placeholder="Somente números">
+
+        <label for="zap">WhatsApp</label>
+        <input id="zap" name="whatsapp" type="text" required placeholder="(DDD) 9xxxx-xxxx">
+
+        <label for="docid">RG/CPF/CNH (foto)</label>
+        <input id="docid" name="documento_identidade" type="file" accept="image/*,application/pdf" capture="environment" required>
+        <small class="hint">Tire a foto agora ou envie da galeria.</small>
+
+        <label for="end">Comprovante de Endereço (mês vigente)</label>
+        <input id="end" name="comprovante_endereco" type="file" accept="image/*,application/pdf" capture="environment" required>
+
+        <label for="cert">Certidão de Nascimento ou Casamento</label>
+        <input id="cert" name="certidao" type="file" accept="image/*,application/pdf" capture="environment">
+
+        <label for="filhos">Certidão dos filhos menores (se houver)</label>
+        <input id="filhos" name="filhos" type="file" accept="image/*,application/pdf" capture="environment">
+
+        <label for="ctps">Carteira de Trabalho (física ou digital)</label>
+        <input id="ctps" name="ctps" type="file" accept="image/*,application/pdf" capture="environment" required>
+
+        <label for="fgts">Extrato do FGTS</label>
+        <input id="fgts" name="fgts" type="file" accept="image/*,application/pdf" capture="environment" required>
+
+        <label for="hol">Holerite ou Contracheque mais recente</label>
+        <input id="hol" name="holerite_recente" type="file" accept="image/*,application/pdf" capture="environment" required>
+
+        <label for="ir">Declaração de Imposto de Renda (se tiver declarado)</label>
+        <input id="ir" name="imposto_renda" type="file" accept="image/*,application/pdf" capture="environment">
+
+        <label for="extratos">Extratos Bancários dos últimos 6 meses (Autônomos)</label>
+        <input id="extratos" name="extratos_6m_autonomo" type="file" accept="image/*,application/pdf" multiple capture="environment">
+
+        <button type="submit">Enviar Documentos</button>
+
+        <p class="note">Ao enviar os documentos, você autoriza a Vision House Imóveis a utilizá-los exclusivamente para análise de crédito junto aos bancos.</p>
+      </form>
+    </section>
+
+    <!-- SEÇÃO OBRIGADO (mostrada após envio) -->
+    <section id="obrigado" class="hidden">
+      <div class="card">
+        <h2>Documentos enviados com sucesso! 🎉</h2>
+        <p>Recebemos seus arquivos e já vamos iniciar a análise.</p>
+        <p>Se precisar falar com a nossa equipe, chame no WhatsApp:</p>
+        <p><a class="btn" href="https://wa.me/5515990000000" target="_blank" rel="noopener">Falar com a Vision House</a></p>
+        <p><a href="#" id="voltarInicio">Voltar ao início</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Vision House Imóveis. Todos os direitos reservados. As informações enviadas não são compartilhadas com terceiros.
+  </footer>
+
+  <script>
+    // Define o _next dinamicamente para a própria página com #obrigado
+    (function(){
+      var next = document.getElementById('nextField');
+      if(next){
+        var base = window.location.href.split('#')[0];
+        next.value = base + '#obrigado';
+      }
+    })();
+
+    // Alterna seções com base no hash (#obrigado)
+    function toggleSections() {
+      var isObrigado = (window.location.hash === '#obrigado');
+      document.getElementById('form-section').classList.toggle('hidden', isObrigado);
+      document.getElementById('obrigado').classList.toggle('hidden', !isObrigado);
+    }
+    window.addEventListener('hashchange', toggleSections);
+    window.addEventListener('DOMContentLoaded', toggleSections);
+
+    // "Voltar ao início" limpa o hash e mostra o formulário
+    document.getElementById('voltarInicio').addEventListener('click', function(e){
+      e.preventDefault();
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      toggleSections();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
